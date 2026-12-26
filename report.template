@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>零部件成本与报价</title></head><body>
+<div id="supply-ops-view"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#1e3442;font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--side:204px;--t:#167568;--light:#e1f2ed;--border:#e3eaed;--muted:#647883;font-variant-numeric:tabular-nums}
+button,select,input,.btn{font:inherit;font-size:13px;color:inherit;background:white;border:1px solid #d9e2e6;padding:7px 12px;border-radius:6px;cursor:pointer;line-height:1.4;max-width:100%;height:34px;vertical-align:middle}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}button:hover,select:hover,.btn:hover{border-color:var(--t);color:var(--t);background:#f6fbfa}button:disabled{opacity:.5;cursor:default}input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #51a797;outline-offset:1px}select{padding:4px 8px}input{cursor:text}a{color:var(--t)}h1,h2,h3,p{margin:0}small,.muted,.sub,footer{font-size:12px;font-weight:400;color:var(--muted)}.icon{display:block;width:17px;height:17px;flex-shrink:0}.inline,.tools,.brand,.row,.filters,.panel h3,header,nav button,.titlebar{display:flex;align-items:center;gap:10px}.tools,.row,.filters{flex-wrap:wrap}.between,header,.panel h3,.titlebar{justify-content:space-between}.primary,#actions #exportBtn{background:var(--t);color:white;border-color:var(--t)}.primary:hover{background:#135d55}.bare{background:none;border:1px solid transparent;padding:6px}.primary .icon{width:15px}
+aside{position:fixed;background:white;inset:0 auto 0 0;width:var(--side);z-index:6;display:flex;flex-direction:column;border-right:1px solid var(--border);overflow-y:auto}
+.brand{padding:0 20px;height:64px;flex-shrink:0;letter-spacing:.4px;font-weight:700;font-size:17px;color:#193b3b}.brand svg{width:29px;height:32px;flex-shrink:0}nav{padding:6px 11px;flex:1}nav b{display:block;margin:18px 13px 8px;color:#88979e;letter-spacing:1.4px;font-size:11px;font-weight:500}nav button{width:100%;border:none;font-size:14px;justify-content:flex-start;padding:0 12px;gap:11px;color:#485966;height:43px;margin:3px 0}nav button.active{background:var(--light);font-weight:600;color:#126b5e}nav .child{font-size:13px;height:34px;margin:1px 0 1px 20px;padding-left:20px;width:calc(100% - 20px);border-left:1px solid #d8e4e4;border-radius:0;color:#677b85}nav .here{color:var(--t);border-left:2px solid currentColor;font-weight:600;padding-left:19px}nav button .icon:last-child{margin-left:auto;width:14px}
+.sidefoot{margin:28px 14px 18px;border-top:1px solid var(--border);padding:15px 2px 0}.sidefoot button{font-size:13px;color:#516a74}.sidefoot small{display:block;padding:7px 8px 0;font-size:11px}.sidefoot small i{background:#36a78c;width:6px;height:6px;margin-right:7px}
+main{margin-left:var(--side);min-width:0}header{padding:0 25px;background:white;height:58px;border-bottom:1px solid var(--border);color:#516374}.crumb{font-size:13px;gap:12px}.crumb span{color:#8a99a0}.crumb b{font-weight:500;color:#253f49}
+.wrap{max-width:1860px;margin:auto;padding:20px 24px 28px}.titlebar{margin:0 0 16px;gap:10px;flex-wrap:wrap}h1{font-size:22px;letter-spacing:.5px;font-weight:650;color:#162c39}.titlebar small{margin-left:4px}.seg{display:flex;background:#e7edef;padding:3px;gap:2px;border-radius:7px}.seg button{background:none;border:0;color:#586c76;font-size:13px;height:29px;padding:0 15px}.seg .active{color:#11685a;background:white;box-shadow:0 1px 3px #243f4619;font-weight:600;border-radius:5px}
+.filters,.panel,#lab article,#lab details{background:white;border:1px solid var(--border);border-radius:9px;box-shadow:0 1px 2px #223e4904;min-width:0}
+.filters{padding:11px 16px;gap:10px 22px;margin-bottom:15px}.filters label,.mini label{font-size:13px;color:#647681;display:inline-flex;align-items:center;gap:9px}.filters select,.filters input{min-width:96px;color:#2a424e;height:32px}.filters .bare{color:var(--t);margin-left:auto}.metrics,.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:15px}
+.metric,.cards>div{--ink:#116c63;--tint:#d5ede7;--light2:#eaf7f4;position:relative;isolation:isolate;overflow:hidden;border-radius:9px;padding:16px 18px 15px;background:linear-gradient(112deg,var(--light2),var(--tint));box-shadow:inset 0 0 0 1px #516f7609;color:var(--ink)}
+.metric:nth-child(2),.cards>div:nth-child(2){--ink:#315e92;--tint:#dbe8f8;--light2:#edf4fc}.metric:nth-child(3),.cards>div:nth-child(3){--ink:#585696;--tint:#e5e3f7;--light2:#f2f1fb}.metric:nth-child(4),.cards>div:nth-child(4){--ink:#9c5c24;--tint:#f8e6d2;--light2:#fff4e8}
+.metric .num,.cards b{display:block;color:var(--ink);font:600 clamp(24px,2.1vw,36px)/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:-.6px;margin:3px 0 5px}.metric .num em{font:500 13px "Microsoft YaHei UI",sans-serif;letter-spacing:0;margin-left:6px}.metric strong,.cards small{color:#364c56;font-weight:500;font-size:13px}.metric small{display:block;font-size:12px;color:#536370}.metric .art{width:81px;height:81px;position:absolute;right:5%;top:10%;opacity:.14;z-index:-1;color:var(--ink)}
+.layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}.panel{grid-column:span 6;display:flex;flex-direction:column;overflow:hidden}.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s8{grid-column:span 8}.s4{grid-column:span 4}.panel h3{font-size:15px;font-weight:600;min-height:50px;padding:12px 17px;border-bottom:1px solid #edf1f3;flex-wrap:wrap;gap:6px}.panel h3>span:first-child{display:flex;align-items:center;gap:9px}.panel h3>span:first-child:before{content:'';width:3px;height:14px;background:#389387;border-radius:2px}.panel h3 button,.panel h3 select,.mini select{font-weight:400;font-size:12px;height:27px;padding:3px 8px}.content{padding:14px 18px;flex:1;display:flex;min-width:0;flex-direction:column;justify-content:center;gap:11px}.caption{font-size:12px;border-top:1px solid #eff3f5;padding:10px 18px;color:#627583;line-height:1.65}.caption b{color:#1c7267}.leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:#607583;font-size:12px;font-weight:400}.leg span,.key{display:inline-flex;gap:6px;align-items:center}i{display:inline-block;width:9px;height:9px;border-radius:3px;flex-shrink:0}.chart{width:100%;height:clamp(184px,14.2vw,250px);display:block;overflow:visible}.chart text{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;fill:#657a86;font-size:12px}.chart .val{fill:#304555;font-size:12px;font-weight:500}.chart [data-tip]{cursor:crosshair}.chart [data-tip]:hover{filter:brightness(.91)}
+.donutline{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:center;gap:12px}.donut{width:100%;max-height:195px;display:block;margin:auto}.asidekey{display:grid;gap:4px;align-content:center}.asidekey div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:9px 0;border-bottom:1px solid #edf2f2;font-size:13px}.asidekey div:last-child{border:none}.asidekey span{color:#58707d}.asidekey b{font-weight:600}.asidekey small{margin-left:6px}
+section{overflow:auto;max-height:430px;min-width:0}table{width:100%;border-spacing:0;font-size:13px;text-align:right;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid #edf1f2}th{position:sticky;top:0;z-index:1;background:#f5f8fa;font-weight:500;color:#60717c}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f1f8f6}tr.sel td{background:#edf8f5;color:#126a5f}td button{height:26px;font-size:12px}#cut{height:203px;max-width:100%;width:100%}.tag{background:#e4f4ed;padding:3px 8px;font-size:12px;color:#226f64;border-radius:4px}.紧急{background:#fce9e5;color:#a94832}.优先{background:#fff2dd;color:#906029}.常规{background:#e9f0fa;color:#386891}
+#hint{position:fixed;z-index:12;background:#223846ed;color:white;font-size:12px;border-radius:5px;padding:7px 12px;pointer-events:none;max-width:260px;white-space:pre-line}
+dialog{border:1px solid #dfebeb;border-radius:12px;padding:24px;color:inherit;max-width:min(510px,90vw)}dialog::backdrop{background:#12364653}dialog p{margin-top:14px;line-height:1.85}footer{display:flex;gap:8px;align-items:center;margin-top:16px}footer button{font-size:12px;color:var(--t)}
+#lab article,#lab details{padding:18px;margin-bottom:14px}#lab h2{font-size:16px;margin:0 0 14px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px 16px}.form label{font-size:13px;color:#586b75}.form input,.form select{width:100%;margin-top:5px}#lab input:not([type=file]),#lab select{background:#f6fafb;color:#176658;min-width:79px}#lab table input{width:93px}#lab table input[type=date],#lab table input[type=text]{width:153px}#lab p,.note,.err{margin:12px 0}.note,.err{padding:10px 14px;border-radius:6px;font-size:13px;background:#e4f4ef;color:#216a60}.err{background:#fcece7;color:#9a4c32}.bar{height:5px;min-width:66px;border-radius:3px;background:#ecf1f3}.bar i{height:100%;display:block;background:#499687}.cards b{font-size:22px}.btn input{display:none}#actions{padding:10px 0}summary{cursor:pointer}button:focus-visible{outline-offset:1px}
+[hidden]{display:none!important}.fold{--side:0px}.fold aside{display:none}
+@media(max-width:1240px){body{--side:180px}.wrap{padding:16px}.layout,.metrics{gap:12px}.metric{padding:14px}.metric .art{width:60px;right:1%;opacity:.12}.content{padding:12px}.brand{padding:0 14px;font-size:16px}.panel h3{padding:10px 13px}.filters{gap:9px 14px}.asidekey small{margin-left:3px}td,th{padding:9px}.s4,.s8,.s7,.s5{grid-column:span 6}}
+@media(max-width:1060px){body{--side:0px}aside{display:none}.fold aside{display:flex;width:214px;box-shadow:0 0 0 200vw #19374445}.metric .art{display:none}.filters label{gap:5px}.tools{gap:5px}}
+@media(max-width:780px){.wrap{padding:12px}.metrics,.cards{grid-template-columns:1fr 1fr;gap:9px}.panel{grid-column:span 12}.metric small{font-size:11px}.metric .num{font-size:22px}.metric{padding:11px}.titlebar{gap:10px}.titlebar small,.hideSmall,.crumb span,.crumb .parent{display:none}.filters{padding:10px;gap:8px 12px}.filters label{font-size:12px}.filters select{min-width:0;max-width:178px;font-size:12px}.filters .bare{margin:0}header{height:48px;padding:0 10px}.seg{width:100%}.seg button{flex:1;padding:0 8px}.chart{height:192px}.content{padding:10px}h1{font-size:19px}.panel h3{font-size:14px}.asidekey div{font-size:12px}.donutline{gap:6px}.tools button{padding:6px}.crumb{gap:4px}.icon{width:16px}.leg{font-size:11px}.filters input{width:158px}.metric .num em{font-size:11px}.caption{padding:9px 12px}.sidefoot{margin-top:0}}
+@media print{body{--side:0px;background:white}aside,header,.seg,button,.btn,footer,#hint{display:none!important}.panel,.metrics,article{break-inside:avoid}.chart{height:160px}.wrap{padding:0}.content{padding:10px}.metric{padding:10px}.panel h3{padding:8px 12px;min-height:32px}*{print-color-adjust:exact}section{max-height:none}td,th{font-size:10px;padding:5px}@page{size:A4 landscape;margin:8mm}}
+#supply-ops-view{min-height:700px;--border:#dfe7eb;--muted:#596f7b}
+@media(min-width:781px) and (max-width:1060px){.metric .num{font-size:22px}.metric{padding:12px}.layout{gap:12px}.metric small{font-size:11px}.panel h3{font-size:14px}.asidekey div{font-size:12px}.donutline{grid-template-columns:40fr 60fr}.metric .art{display:block;width:49px;top:4px}}
+@media(max-width:780px){.metric .art{display:block;width:42px;height:42px;top:0;right:5px}.metric .num{font-size:clamp(18px,4.8vw,23px)}.metric .num em{margin-left:3px}.chart{height:auto;max-height:244px}.metrics .metric strong{font-size:12px}.tools button{white-space:nowrap}.panel h3 .mini{max-width:100%}.filters{max-width:100%}.filters label{max-width:100%}.filters select{min-width:65px}.filters .bare{margin-left:auto}.panel h3 select{max-width:135px}.titlebar{margin-bottom:12px}}
+@media(max-width:379px){.filters{gap:6px}.metric small{font-size:10px}.metric .num{letter-spacing:-.8px}.metric .art{display:none}.tools .icon{display:none}} @media(max-width:480px){.crumb b,.tools .bare[aria-label="全屏"]{display:none}.tools{gap:1px}.tools button{font-size:12px}.seg button{padding:0 4px} .chart{height:175px}.donutline{grid-template-columns:40fr 60fr}.asidekey b{font-size:12px}}
+body{font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+.titlebar h1{letter-spacing:.3px}.metric .num{font-weight:600}
+.panel .mini{font-weight:400}.filters label{max-width:100%}
+.mini label select, .filters label select{min-width:0}
+.panel .leg{row-gap:4px}
+#lab .form label{display:flex;flex-direction:column;justify-content:space-between}
+#lab .form label input{font-variant-numeric:tabular-nums}
+#lab section{max-height:550px}.panel h3 .bare{color:var(--t)}
+#records section{max-height:62vh}
+#records .content{padding:0 0 15px}#records .content>.row{padding:0 16px}
+#lab td{padding:7px 9px}
+@media(max-width:780px){.panel h3{align-items:flex-start}.tools>button:first-child{display:none}.filters select{max-width:200px}.metric small{overflow-wrap:anywhere}.metric .num{font-size:clamp(17px,4.6vw,23px)}.panel h3 .leg{font-size:10.5px}.donutline{gap:8px}.donutline .asidekey div{padding:6px 0}.mini label{flex-wrap:wrap}.mini label select{max-width:100%}.metrics .metric strong{font-size:12px}}
+@media(max-width:450px){.donutline{grid-template-columns:40% 1fr}.asidekey div{display:grid;gap:0}.asidekey b{padding-left:15px}main .titlebar h1{font-size:18px}#lab .form{grid-template-columns:1fr 1fr}#lab article{padding:12px}}
+@media print{.panel{break-inside:avoid}.layout{display:block}.panel{margin-bottom:10px}.panel h3{min-height:36px}#records section,section{overflow:visible;max-height:none}}
+</style>
+<aside><div class="brand"><svg viewBox="0 0 32 34"><path d="M1 10L16 2L31 10L16 18Z" fill="#177869"/><path d="M1 16L5 14L16 20L27 14L31 16L16 24Z" fill="#3da898"/><path d="M1 22L5 20L16 26L27 20L31 22L16 30Z" fill="#83cabc"/></svg>制造成本分析</div><nav id="nav"></nav><div class="sidefoot"><button class="bare" onclick="save(offlineCopy,'零部件成本与报价.html')">保存离线版</button><button class="bare" onclick="method()" id="methodBtn"></button><small><i></i>离线可用</small></div></aside>
+<main><header id="bar"></header><div class="wrap"><div class="titlebar" id="title"></div><div id="view"></div>
+<div id="lab" hidden><div id="tabs" hidden></div><div id="head" hidden></div><div id="inputs"></div><div id="out"></div><div id="actions" class="tools"><button id="exportBtn" onclick="csv()">导出结果 CSV</button><button onclick="backup()">保存配置</button><label class="btn">载入配置<input type="file" accept=".json" onchange="restore(this)"></label><button onclick="reset()">恢复默认值</button></div></div><footer id="foot"></footer></div></main>
+<div id="hint" hidden></div><dialog id="modal"></dialog>
+</div><script id="logic-ops">(async function launchBoard(){
+const markupRoot=document.getElementById("supply-ops-view");const offlineCopy=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>零部件成本与报价</title></head><body>`+markupRoot.outerHTML+`<script id="logic-ops">`+("("+launchBoard.toString()+")()")+"<\/script></body></html>";
+
+const cloneConfig=x=>JSON.parse(JSON.stringify(x));
+// 离线数据由 run.py 生成，解压后各表第一行为字段名。
+const packed=Uint8Array.from(atob('__DATA__'),ch=>ch.charCodeAt(0))
+const decompressed=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))
+const D=await new Response(decompressed).json()
+const $=id=>document.getElementById(id),sum=a=>a.reduce((s,n)=>s+Number(n),0),num=(n,k=2)=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:k,maximumFractionDigits:k}),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+function table(h,rows){return '<section><table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></section>'}
+function save(s,n){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:n.endsWith('.html')?'text/html;charset=utf-8':'application/octet-stream'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const demo={0:[500,260,125,2,7.85,4.8,82,2.1,1.1,2,.45,.75,220,6200,.38,97,10,16,13,8.8,2.5]}
+let configs=cloneConfig(demo),output=[],livePlan=[],ops=[],taskStart=0
+const fieldsList={0:'需求量/件 长度/mm 宽度/mm 厚度/mm 密度g/cm³ 板料元/kg 利用率% 废料回收元/kg 切割长度m/件 折弯次数 折弯元/次 表面处理元/件 激光开机元/批 模具装调元/批 冲压元/件 良率% 制造间接费% 目标毛利率% 税率% 外部含税价元/件 激光费元/m'}
+function show(j){
+ $('inputs').innerHTML='<article><h2>'+'钢支架工艺参数'+'</h2><div class="form">'+fieldsList[j].split(' ').map((t,i)=>'<label>'+t+'<input type="number" min="0" step="any" value="'+esc(configs[j][i])+'" onchange="configs[mod]['+i+']=this.valueAsNumber;compute()"></label>').join('')+'</div></article>'
+ compute()
+}
+function compute(){
+ output=[];livePlan=[];let x=configs[mod];let message='',extra=''
+ try{
+ const ok=(test,s)=>{if(!test)throw Error(s)}
+ ok(x.every(t=>Number.isFinite(t)&&t>=0)&&x[0]>0,'所有数值需有效，数量或预算应为正。')
+  let [q,l,w,h,rho,price,u,scrap,cut,times,fold,coat,setup,die,punch,yieldRate,over,margin,tax,external,fee]=x
+  ok(Number.isInteger(q)&&Number.isInteger(times)&&Math.min(l,w,h,rho,u,yieldRate)>0&&u<=100&&yieldRate<=100&&margin<100&&scrap<=price,'请检查尺寸、材料价格、良率、利用率和目标毛利率。')
+  let inQty=Math.ceil(q*100/yieldRate),kg=l*w*h*rho/1e6,material=(kg*100/u*(price-scrap)+kg*scrap)*inQty,base=(times*fold+coat)*inQty
+  const row=(name,fixed,varCost)=>{let cost=(material+base+fixed+varCost*inQty)*(1+over/100),inc=cost/q/(1-margin/100)*(1+tax/100);return [name,N(inQty),N(material,2),N(base+fixed+varCost*inQty,2),N(cost,2),N(cost/q,3),N(inc,3),N(inc*q,2)]}
+  output=[['工艺','投料件数','材料净成本','直接加工费','整批成本','良品单位成本','含税单价','含税总价'],row('激光切割',setup,cut*fee),row('模具冲压',die,punch)]
+  let best=(setup+cut*fee*inQty<=die+punch*inQty)?1:2
+  message='当前批量优先考虑'+output[best][0]+'。外部报价 '+N(external,2)+' 元/件，请先核对是否含税、模具和表面处理费。'
+  if(cut*fee>punch&&die>setup)message+=' 按投料量比较，冲压从 '+N(Math.ceil((die-setup)/(cut*fee-punch)))+' 件起不高于激光成本。'
+ $('out').innerHTML='<article><h2>测算结果</h2>'+table(output[0],output.slice(1))+'<div class="note">'+message+'</div></article>'+extra
+ }catch(e){output=[];$('out').innerHTML='<div class="err">'+esc(e.message)+'</div>'+extra}
+ $('exportBtn').disabled=!output.length
+}
+function csv(){if(output.length)download(labs[mod],output)}
+function backup(){save(JSON.stringify({mod,values:configs[mod],ops:mod===3?ops:[]}),labs[mod]+'.json')}
+function reset(){if(!confirm('恢复本页默认参数？'))return;configs[mod]=demo[mod].slice();if(mod===3){ops=[];taskStart=0}show(mod)}
+async function restore(el){
+ try{let x=JSON.parse(await el.files[0].text());if(x.mod!==mod||!Array.isArray(x.values)||x.values.length!==demo[mod].length)throw Error()
+ if(!x.values.every(Number.isFinite))throw Error();configs[mod]=x.values;show(mod)
+ }catch{alert('请使用本模块导出的配置文件。')}el.value=''
+}
+
+function makeArchive(files){
+ let enc=new TextEncoder(),body=[],directory=[],offset=0
+ const W=x=>[x&255,(x>>>8)&255],L=x=>[...W(x),...W(x>>>16)]
+ const crcTable=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i>>>1)^(i&1?0xedb88320:0);return i>>>0})
+ for(const [name,raw] of Object.entries(files)){
+  let b=enc.encode(raw),filename=enc.encode(name),c=0xffffffff
+  for(let v of b)c=(c>>>8)^crcTable[(c^v)&255]
+  let info=[...W(20),...W(2048),...W(0),...W(0),...W(33),...L(c^0xffffffff),...L(b.length),...L(b.length),...W(filename.length),...W(0)]
+  let header=new Uint8Array([...L(0x04034b50),...info,...filename])
+  body.push(header,b);directory.push(...L(0x02014b50),...W(20),...info,...W(0),...W(0),...W(0),...L(0),...L(offset),...filename)
+  offset+=header.length+b.length
+ }
+ let n=Object.keys(files).length
+ return new Blob([...body,new Uint8Array(directory),new Uint8Array([...L(0x06054b50),...W(0),...W(0),...W(n),...W(n),...L(directory.length),...L(offset),...W(0)])],{type:'application/zip'})
+}
+function exportPackage(){
+ const files={'零部件成本与报价.html':offlineCopy}
+ for(let [k,rows] of Object.entries(D))files['数据/'+k+'.csv']='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ save(makeArchive(files),'零部件成本与报价.zip')
+}
+
+
+const palette=['#348f81','#e3a262','#7498c5','#8985bf','#90c8b7','#d68675'],[green,gold,blue,purple,mint,red]=palette
+const glyphs={
+  quote:'M3 6 12 2l9 4-9 4z M3 11l9 4 9-4 M3 16l9 5 9-5',
+  cart:'M2 3h3l3 13h11l3-10H6 M9 20a1 1 0 1 0 .1 0 M18 20a1 1 0 1 0 .1 0 M10 10h7',
+  video:'M3 5h13v14H3z M16 10l5-3v10l-5-3 M8 10v4l3-2Z',
+  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7Z',
+  menu:'M3 4h18v16H3Z M9 4v16',next:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',help:'M4 3h16v18H4z M8 8h8M8 12h8M8 16h4',
+  full:'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6',save:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+  reset:'M4 4v6h6 M4 10a8 8 0 1 1 1 6',print:'M6 9V3h12v6 M6 17H2V9h20v8h-4 M6 14h12v7H6Z M18 11h1',
+  money:'M4 2h16v20H4Z M8 6l4 5 4-5 M8 11h8 M8 14h8 M12 11v7',
+  increase:'M3 20h18M4 17v-4h3v4M11 17v-7h3v7M18 17V6h3v11 M3 10l7-5 3 1 7-4',
+  bars:'M4 7h16M4 12h13M4 17h10',pool:'M2 7 12 2l10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10 M7 4.5l10 5v5',
+  check:'M3 4h18v16H3z M7 12l3 3 7-7',donut:'M10 3a9 9 0 1 0 11 11H10z M14 2v8h8a10 10 0 0 0-8-8z'
+}
+function ic(k,cls='icon'){return '<svg class="'+cls+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="'+(cls==='icon'?1.7:0.65)+'" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>'}
+const mods={0:'板材核价'}
+const heads={0:'板材成本与报价'}
+const labs={0:'钣金工艺比价'}
+const modes=['分析看板','业务操作','数据明细']
+const defs={0:{lot:'L2500',board:1,metal:38,margin:16}}
+const S=cloneConfig(defs),data=k=>D[k].slice(1),keys=()=>Object.keys(D).filter(k=>k.startsWith('0'+(mod+1)+'_')),N=(x,n=0)=>num(+x,n),uniq=a=>[...new Set(a)],dot=c=>'<i style="background:'+c+'"></i>',mathPct=x=>N(x*100,1)+'%'
+let mod=0,mode=0,selected=[],exportData=[],fileName='',sheetKey='',currentPage=0,chartSeq=0
+function go(i,j=0){mod=i;mode=j;sheetKey=keys()[0];currentPage=0;render();window.scrollTo(0,0);if(innerWidth<=1060)document.body.classList.remove('fold')}
+function render(){
+ $('hint').hidden=true
+ const section='供应链管理'
+ $('nav').innerHTML='<b>'+section+'</b><button class="active" onclick="go('+mod+')">'+ic('quote')+mods[mod]+ic('down')+'</button>'+modes.map((w,k)=>'<button class="child '+(mode===k?'here':'')+'" onclick="go('+mod+','+k+')">'+(k===1?labs[mod]:w)+'</button>').join('')
+ $('methodBtn').innerHTML=ic('help')+'计算说明'
+ $('bar').innerHTML='<div class="inline crumb"><button class="bare" aria-label="切换侧栏" onclick="document.body.classList.toggle(\'fold\')">'+ic('menu')+'</button><span>'+section+'</span><span>/</span><b>'+mods[mod]+'</b></div><div class="tools"><button class="bare" onclick="exportPackage()">下载看板和数据</button><button class="bare hideSmall" onclick="window.print()">'+ic('print')+'打印</button><button class="bare" aria-label="全屏" onclick="fullscreen()">'+ic('full')+'</button><button class="primary" onclick="exportNow()">'+ic('save')+'导出数据</button></div>'
+ $('title').innerHTML='<div class="inline"><h1>'+(mode===1?labs[mod]:mode===2?mods[mod]+'明细':heads[mod])+'</h1></div><div class="seg">'+modes.map((s,k)=>'<button class="'+(mode===k?'active':'')+'" onclick="go('+mod+','+k+')">'+s+'</button>').join('')+'</div>'
+ $('view').hidden=mode===1;$('lab').hidden=mode!==1
+ $('foot').innerHTML='<span>'+(mode===1?'修改后自动重算。':'公开图纸 · 模拟订单')+'</span><button class="bare" onclick="method()">计算说明</button>'
+ if(mode===1){show(mod);return}
+ if(mode===2){records();return}
+ $('view').innerHTML=plateView()
+}
+function update(k,val){S[mod][k]=val;if(k==='lot')S[mod].board=1;render()}
+function filter(label,k,arr,mini=false){return '<label>'+label+'<select id="'+k+'" onchange="update(\''+k+'\',this.value)">'+arr.map(item=>{let [a,b]=Array.isArray(item)?item:[item,item];return '<option value="'+esc(a)+'" '+(String(a)===String(S[mod][k])?'selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select></label>'}
+function toolbar(html){return '<div class="filters">'+html+'<button class="bare" onclick="S[mod]=cloneConfig(defs[mod]);render()">'+ic('reset')+'重置</button></div>'}
+function metrics(arr){return '<div class="metrics">'+arr.map(([l,v,u,s,k])=>'<div class="metric">'+ic(k,'art')+'<strong>'+l+'</strong><div class="num">'+v+'<em>'+u+'</em></div><small>'+s+'</small></div>').join('')+'</div>'}
+function panel(n,t,r,body,foot=''){return '<div class="panel s'+n+'"><h3><span>'+t+'</span><div class="mini">'+r+'</div></h3><div class="content">'+body+'</div>'+(foot?'<div class="caption">'+foot+'</div>':'')+'</div>'}
+const panels=(...a)=>'<div class="layout">'+a.join('')+'</div>',legend=(labels,colors=palette)=>'<div class="leg">'+labels.map((t,i)=>'<span>'+dot(colors[i])+t+'</span>').join('')+'</div>',more=k=>'<button class="bare" onclick="openSheet(\''+k+'\')">查看明细 '+ic('next')+'</button>'
+function openSheet(k){go(mod,2);sheetKey=keys().find(x=>x.endsWith('_'+k))||keys()[0];records()}
+function method(){
+ const info=['板材报价','实际边长为 254、305 和 355 毫米。同规格零件排成一行，再比较沿长边和短边摆放各需多少张板。','总成本等于整板采购额加加工费，再减去余料回收款。未税报价按目标毛利率计算。']
+ $('modal').innerHTML='<div class="row between"><h2>'+info[0]+'</h2><button onclick="$(\'modal\').close()">关闭</button></div>'+info.slice(1).map(x=>'<p>'+x+'</p>').join('');$('modal').showModal()
+}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('fold')}}
+function exportNow(){if(mode===1){if(output.length)csv();else alert('请先检查表单输入');return}download(fileName,exportData)}
+function download(k,rows){save('\ufeff'+rows.map(r=>r.map(v=>{let x=String(v??'');if(/^[=+@\-\t\r]/.test(x)&&!Number.isFinite(Number(x)))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}).join(',')).join('\r\n'),k+'.csv')}
+function records(){
+ $('view').innerHTML='<div class="filters"><label>数据表<select onchange="sheetKey=this.value;currentPage=0;records()">'+keys().map(k=>'<option '+(sheetKey===k?'selected':'')+' value="'+k+'">'+k.slice(3)+' · '+(D[k].length-1)+'</option>').join('')+'</select></label><input id="searchRows" placeholder="搜索表内内容" oninput="currentPage=0;listRows()"><button id="exportRows" class="bare" onclick="exportNow()">'+ic('save')+'导出筛选结果</button></div><div id="records"></div>';listRows()
+}
+function listRows(){
+ const q=$('searchRows').value.toLowerCase().trim(),rows=data(sheetKey).filter(a=>!q||a.some(x=>x.toLowerCase().includes(q))),l=25,total=Math.max(1,Math.ceil(rows.length/l))
+ fileName=sheetKey.slice(3);exportData=[D[sheetKey][0],...rows]
+ $('records').innerHTML=panel(12,fileName,'<small>共 '+N(rows.length)+' 行</small>',table(D[sheetKey][0].map(esc),rows.slice(currentPage*l,currentPage*l+l).map(a=>a.map(esc)))+'<div class="row"><button '+(!currentPage?'disabled':'')+' onclick="currentPage--;listRows()">上一页</button>'+(currentPage+1)+' / '+total+'<button '+(currentPage>=total-1?'disabled':'')+' onclick="currentPage++;listRows()">下一页</button></div>')
+}
+document.addEventListener('pointermove',e=>{let a=e.target.closest('[data-tip]'),x=$('hint');x.hidden=!a;if(!a)return;x.textContent=a.dataset.tip;x.style.left=Math.min(innerWidth-x.offsetWidth-10,e.clientX+12)+'px';x.style.top=Math.min(innerHeight-x.offsetHeight-10,e.clientY+12)+'px'})
+document.addEventListener('click',e=>{if(innerWidth<=1060&&!e.target.closest('aside,header'))document.body.classList.remove('fold')})
+
+function plot(labels,series,kind='bars',colors=palette,digits=0){
+ const w=innerWidth<600?342:innerWidth<1250?460:550,h=212,left=51,right=15,top=23,base=177,dx=(w-left-right)/labels.length,id=++chartSeq,vs=series.flat().map(Number),lo=Math.min(0,...vs),hi=Math.max(0,...vs),span=hi-lo||1
+ const mag=10**Math.floor(Math.log10(span/4)),unit=([1,1.5,2,2.5,3,4,5,6,8,10].find(x=>x*mag>=span/4)||10)*mag,bottom=Math.floor(lo/unit)*unit,upper=Math.ceil(hi/unit)*unit|| (bottom===0?unit:0),y=x=>base-(x-bottom)*(base-top)/(upper-bottom),x=k=>left+dx*(k+.5)
+ let a='<svg class="chart" role="img" aria-label="'+esc(labels.join('、'))+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet">'
+ for(let t=bottom;t<=upper+.00001;t+=unit){let val=Math.abs(t)<1e-7?0:t;a+='<path d="M'+left+' '+y(t)+'H'+(w-right)+'" stroke="'+(val?'#e5ebee':'#ced9dc')+'" stroke-dasharray="'+(val?'3 3':'0')+'"/><text text-anchor="end" x="'+(left-8)+'" y="'+(y(t)+4)+'">'+N(val,Number.isInteger(unit)?0:unit>=.1?1:2)+'</text>'}
+ labels.forEach((t,i)=>{a+='<text x="'+x(i)+'" y="200" text-anchor="middle">'+esc(t)+'</text>'})
+ let bw=Math.min(34,dx*.58/series.length)
+ series.forEach((row,j)=>{
+   let col=colors[j],fill='fill="'+col+'"',pts=row.map((v,i)=>x(i)+','+y(+v)).join(' '),gid='g'+id+'s'+j
+   a+='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+col+'" stop-opacity="'+(kind==='line'?'.23':'1')+'"/><stop offset="1" stop-color="'+col+'" stop-opacity="'+(kind==='line'?'.02':'.80')+'"/></linearGradient></defs>'
+   if(kind==='line'){a+='<polygon points="'+x(0)+','+base+' '+pts+' '+x(row.length-1)+','+base+'" fill="url(#'+gid+')" /><polyline points="'+pts+'" stroke="'+col+'" stroke-width="2.5" fill="none" stroke-linejoin="round"/>'}
+   row.forEach((v,i)=>{
+     let txt=N(v,digits),cx=x(i)+(kind==='line'?0:(j-(series.length-1)/2)*(bw+5)),cy=y(+v)
+     a+='<g data-tip="'+esc(labels[i]+' · '+txt)+'">'
+     if(kind==='line')a+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" stroke="'+col+'" stroke-width="2.5" fill="white"/>'
+     else a+='<rect rx="3" x="'+(cx-bw/2)+'" y="'+Math.min(cy,y(0))+'" width="'+bw+'" height="'+Math.abs(cy-y(0))+'" fill="url(#'+gid+')" />'
+     if(series.length===1 || (dx/series.length>txt.length*9 && kind!=='line'))a+='<text class="val" x="'+cx+'" y="'+(v<0?Math.min(189,cy+12):cy-9)+'" text-anchor="middle">'+txt+'</text>'
+     a+='</g>'
+   })
+ })
+ return a+'</svg>'
+}
+function ring(parts,label,main,colors=palette){
+ let total=sum(parts.map(a=>+a[1])),offset=0
+ let arc=parts.map(([t,v],i)=>{let len=total?v/total*100:0,c='<circle data-tip="'+esc(t+' · '+N(v,2))+'" cx="105" cy="105" r="83" transform="rotate(-90 105 105)" stroke="'+colors[i]+'" stroke-width="25" fill="none"  stroke-dasharray="'+Math.max(0,len-(len===100?0:.48))*Math.PI*1.66+' '+(166*Math.PI)+'" stroke-dashoffset="'+(-offset*Math.PI*1.66)+'"/>';offset+=len;return c}).join('')
+ return '<div class="donutline"><svg viewBox="0 0 210 210" class="donut"><circle cx="105" cy="105" r="83" stroke="#eef2f2" fill="none" stroke-width="24"/>'+arc+'<text x="105" y="100" font-size="23" fill="#213b48" font-weight="600" text-anchor="middle">'+main+'</text><text x="105" y="124" font-size="13" fill="#6c7e86" text-anchor="middle">'+label+'</text></svg><div class="asidekey">'+parts.map(([t,v,d],i)=>'<div><span class="key">'+dot(colors[i])+esc(t)+'</span><b>'+d+'<small>'+mathPct(total?v/total:0)+'</small></b></div>').join('')+'</div></div>'
+}
+function ranks(arr,colors=palette,unit=''){
+ const max=Math.max(...arr.map(x=>+x[1]),1)
+ return '<div style="display:grid;gap:17px">'+arr.map(([t,x,s],i)=>'<div style="display:grid;grid-template-columns:5em 1fr 5.8em;gap:8px;align-items:center;font-size:13px"><span>'+esc(t)+'</span><div style="height:16px;border-radius:3px;background:#f2f5f6"><div style="height:100%;background:'+colors[i%colors.length]+';width:'+Math.max(0,x/max*100)+'%;border-radius:3px"></div></div><b style="text-align:right;font-weight:500">'+(s||N(x))+unit+'</b></div>').join('')+'</div>'
+}
+const tr=(h,rr,active=-1)=>table(h,rr).replace(/<tbody>(.*)<\/tbody>/s,(_,body)=>{let i=0;return '<tbody>'+body.replace(/<tr>/g,()=>i++===active?'<tr class="sel">':'<tr>')+'</tbody>'})
+function plateView(){
+ let s=S[0],list=data('01_批次报价'),a=list.find(t=>t[0]===s.lot),p=data('plan').find(t=>t[0]===s.lot).map(Number),sides=[254,305,355],q=sum(p.slice(1,4)),net=sum(sides.map((l,i)=>l*l*p[i+1]))*p[8]*2.7e-6,prep=3*p[12]*p[11]/60,work=q*p[13]*p[11]/60
+ const calc=(row,k)=>{let v=data('plan').find(t=>t[0]===row[0]);let kg=v[4]*v[5]*row[k]*p[8]*2.7e-6;return kg*s.metal-(kg-net)*p[10]+work+prep}
+ let cost=calc(a,5),single=calc(a,4),quote=cost/(1-s.margin/100),diff=single-cost,orders=list.filter(t=>t[0].replace(/\d/g,'')===s.lot.replace(/\d/g,'')),best=orders.slice().sort((x,y)=>calc(x,5)-calc(y,5))[0],d=data('01_逐板用料').filter(t=>t[0]===s.lot&&+t[1]===+s.board).map(r=>r.map(Number))
+ let [,,w,h]=d[0],svg='<svg id="cut" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" fill="#ecf1f4" stroke="#aabfc5" stroke-width="6"/>',area=0
+ for(let [,,,,yy,z,n,xx,g] of d){area+=n*z*z;for(let m=0;m<n;m++){let u=xx+m*(z+g);svg+='<g data-tip="'+z+' × '+z+' mm"><rect x="'+(u+3)+'" y="'+(yy+3)+'" width="'+(z-6)+'" height="'+(z-6)+'" fill="'+[green,blue,gold][sides.indexOf(z)]+'" rx="6"/><text x="'+(u+z/2)+'" y="'+(yy+z*.57)+'" font-size="50" text-anchor="middle" fill="white">'+z+'</text></g>'}}
+ svg+='</svg>'
+ let head=['板材','独立用板','混排用板','分开下料成本','混排成本','未税报价'],rr=orders.map(t=>[t[0],t[4],t[5],calc(t,4).toFixed(2),calc(t,5).toFixed(2),(calc(t,5)/(1-s.margin/100)).toFixed(2)])
+ fileName='板材核价';exportData=[['铝材单价',s.metal,'目标毛利率',s.margin+'%'],head,...rr]
+ return toolbar(filter('订单批次','lot',list.map(t=>[t[0],t[0]+' · '+sum(t.slice(1,4).map(Number))+' 件']))+filter('铝材单价','metal',[28,32,36,38,40,44,48].map(t=>[t,t+' 元/kg']))+filter('目标毛利率','margin',[10,12,15,16,18,20,25].map(t=>[t,t+'%'])))+
+ metrics([['需求数量',N(q),'件','3 种规格 · '+p[4]+' × '+p[5]+' mm','pool'],['混排用板',a[5],'张','分开下料 '+a[4]+' 张 · '+(+a[4]===+a[5]?'用量相同':'节省 '+(a[4]-a[5])+' 张'),'quote'],['板材利用率',N(a[7],2),'%','分开下料 '+N(a[6],2)+'%','donut'],['未税报价',N(quote,2),'元','平均每件 '+N(quote/q,2)+' 元','money']])+
+ panels(panel(7,'板材规格与整批成本',legend(['分开下料','合并下料'],[blue,green]),plot(orders.map(t=>{let r=data('plan').find(u=>u[0]===t[0]);return r[4]+' × '+r[5]}),[4,5].map(k=>orders.map(t=>calc(t,k))),'bars',[blue,green]),'同批订单选 <b>'+best[0]+' · '+N(calc(best,5),2)+' 元</b> 最省。'+(diff>0?'当前规格混排节省 '+N(diff,2)+' 元。':'当前规格两种排法成本相同。')),
+ panel(5,'混排成本构成','<small>单位 / 元</small>',ring([['材料净成本',cost-work-prep,N(cost-work-prep,2)],['加工费',work,N(work,2)],['准备费',prep,N(prep,2)]],'整批成本',N(cost,2),[green,blue,gold]),'余料回收价 12 元/kg，综合加工费 240 元/小时。'),
+ panel(5,'逐板排样',filter('板序','board',Array.from({length:+a[5]},(_,i)=>[i+1,(i+1)+' / '+a[5]])),svg,legend(sides.map(n=>n+' mm').concat([]),[green,blue,gold])+'<div style="margin-top:4px">本板利用率 '+mathPct(area/w/h)+' · 留边 10 mm · 间距 4 mm</div>'),
+ panel(7,'零件需求与材料用量',more('逐板用料'),table(['零件规格','外框边长','需求量','净重 / kg'],sides.map((z,i)=>['标准板 '+[250,300,350][i],z+' mm',p[i+1]+' 件',N(z*z*p[i+1]*p[8]*2.7e-6,2)]).concat([['合计','—',q+' 件',N(net,2)]])),'每种规格准备 25 分钟，每件加工 6 分钟。'),
+ panel(12,'规格比价单',more('批次报价'),tr(head,rr.map(x=>[...x.slice(0,3),...x.slice(3).map(v=>N(v,2))]),orders.indexOf(a))))
+}
+
+Object.assign(window,{go,method,fullscreen,exportNow,exportPackage,save,update,openSheet,render,records,listRows,csv,backup,reset,restore,show,compute,$});
+Object.defineProperties(window,{configs:{value:configs,configurable:true},S:{value:S,configurable:true},defs:{value:defs,configurable:true},cloneConfig:{value:cloneConfig,configurable:true},ops:{get:()=>ops,configurable:true},taskStart:{get:()=>taskStart,set:v=>taskStart=v,configurable:true},mod:{get:()=>mod,configurable:true},currentPage:{get:()=>currentPage,set:v=>currentPage=v,configurable:true},sheetKey:{get:()=>sheetKey,set:v=>sheetKey=v,configurable:true},offlineCopy:{value:offlineCopy,configurable:true}});
+go(0)
+})()</script>
+</body></html>

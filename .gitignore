@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+venv/
+tables.local.json
+raw/
+*.zip
+.DS_Store
+.idea/
+.vscode/
